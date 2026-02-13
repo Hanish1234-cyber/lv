@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Calculator App ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Shooting Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 120px;
+    background: linear-gradient(-45deg, gold, transparent);
+    opacity: 0.9;
+    animation: shoot 3s linear infinite;
+}
+
+@keyframes shoot {
+    0% { transform: translate(0,0); opacity:1; }
+    100% { transform: translate(-400px,400px); opacity:0; }
+}
+
+/* Mobile App Card */
+.app {
+    width: 340px;
+    height: 600px;
+    background: linear-gradient(180deg, #ff758c, #ff7eb3);
+    border-radius: 35px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.6);
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+h1 {
+    margin-top: 10px;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 25px;
+    border: none;
+    text-align: center;
+    font-size: 15px;
+}
+
+button {
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.calculate-btn {
+    background: white;
+    color: #ff4e50;
+}
+
+.calculate-btn:hover {
+    background: #ff4e50;
+    color: white;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Popup */
+.popup {
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    color: #ff4e50;
+    border-radius: 30px 30px 0 0;
+    padding: 25px;
+    transition: 0.6s ease;
+}
+
+.popup.active {
+    bottom: 0;
+}
+
+.popup button {
+    background: #ff4e50;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* Create Shooting Stars */
+function createStar() {
+    const star = document.createElement("div");
+    star.classList.add("star");
+    star.style.top = Math.random() * 60 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 3000);
+}
+setInterval(createStar, 700);
+</script>
+
+<div class="app">
+    <h1>💖 Love Calculator 💖</h1>
+
+    <input type="text" id="male" placeholder="Enter Male Name">
+    <input type="text" id="female" placeholder="Enter Female Name">
+
+    <button class="calculate-btn" onclick="calculateLove()">Calculate Love</button>
+
+    <div id="result"></div>
+
+    <div class="popup" id="popup">
+        <h2>💍 Destiny Match 💍</h2>
+        <p>
+            Gurneet ❤️  
+            You are not just a name...  
+            you are the heartbeat of Hanish's life.  
+            This 100% is destiny written in the stars ✨  
+        </p>
+        <button onclick="acceptLove()">Will You Be Mine? 💖</button>
+    </div>
+</div>
+
+<script>
+function calculateLove() {
+    let male = document.getElementById("male").value.toLowerCase().trim();
+    let female = document.getElementById("female").value.toLowerCase().trim();
+    let result = document.getElementById("result");
+
+    if (male === "hanish" && female === "gurneet") {
+        result.innerHTML = "❤️ 100% Perfect Match ❤️";
+        document.getElementById("popup").classList.add("active");
+    } else {
+        let percent = Math.floor(Math.random() * 99) + 1;
+        result.innerHTML = "💕 Love Percentage: " + percent + "% 💕";
+    }
+}
+
+function acceptLove() {
+    document.getElementById("popup").innerHTML = `
+        <h2>💖 She Said YES! 💖</h2>
+        <p>
+            Forever begins now...  
+            Two hearts, one destiny,  
+            one endless love story. 💍✨  
+            Hanish ❤️ Gurneet — Infinite Love ♾️
+        </p>
+    `;
+}
+</script>
+
+</body>
+</html>
